@@ -1,0 +1,40 @@
+﻿@model CompanyModel;
+@{
+}
+
+<form asp-action="AddCompany" method="post">
+
+	@if (ViewBag.message != "")
+	{
+				<h2 class="bg-danger">@ViewBag.message</h2>
+	}
+
+	<label class="form-label" asp-for="Nazev">Nazev</label>
+	<input class="form-control" asp-for="Nazev" />
+	<span asp-validation-for="Nazev" class="is-invalid"></span>
+
+	<label class="form-label" asp-for="Dic">Dic</label>
+	<input class="form-control" asp-for="Dic" />
+	<span asp-validation-for="Dic" class="is-invalid"></span>
+
+	<label class="form-label" asp-for="PocetZamestnancu">Pocet Zamestnancu</label>
+	<input class="form-control" asp-for="PocetZamestnancu" />
+	<span asp-validation-for="PocetZamestnancu" class="is-invalid"></span>
+
+	<label class="form-label" asp-for="PravniForma">Pravni forma</label>
+	<select class="form-select" asp-for="PravniForma">
+		<option value="sro">sro</option>
+		<option value="as">as</option>
+		<option value="osvc">osvc</option>
+		<option value="ks">ks</option>
+	</select>
+	<span asp-validation-for="PravniForma" class="is-invalid"></span>
+
+	<label class="form-label" asp-for="Poznamka">Poznamka</label>
+	<textarea class="form-control" rows="4" asp-for="Poznamka"></textarea>
+	<span asp-validation-for="Poznamka" class="is-invalid"></span>
+
+	
+	<button action="submit" class="btn btn-primary">Odeslat</button>
+
+</form>

@@ -1,0 +1,24 @@
+﻿@{
+	ViewData["Title"] = "Home Page";
+	List<CompanyModel> companies = ViewBag.companies;
+}
+
+<a asp-action="AddCompany" class="btn btn-primary">Pridat firmu</a>
+
+@if (companies != null)
+{
+	@foreach (var company in companies)
+	{
+		<div class="card">
+        <h1>@company.Nazev</h1>
+		<p>@company.PocetZamestnancu</p>
+		<a asp-action="">Nakouknout</a>
+		<br>
+		</div>
+	}
+}
+else
+{
+	
+	<h1 class="alert-heading">prazdne nohy</h1>
+}
