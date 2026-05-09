@@ -39,7 +39,10 @@ namespace MvcTest2026.Controllers
             _db.Insert(model);
             return RedirectToAction("Index");
         }
-
+        public IActionResult Delete(string Nazev) { 
+            _db.Delete(Nazev);
+            return RedirectToAction("Index");
+        }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

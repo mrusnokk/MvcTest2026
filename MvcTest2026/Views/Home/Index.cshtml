@@ -12,7 +12,7 @@
 		<div class="card">
         <h1>@company.Nazev</h1>
 		<p>@company.PocetZamestnancu</p>
-		<a asp-action="">Nakouknout</a>
+		<a class="btn btn-primary"asp-action="Delete" asp-route-Nazev="@company.Nazev">Delete</a>
 		<br>
 		</div>
 	}

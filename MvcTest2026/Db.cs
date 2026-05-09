@@ -46,5 +46,14 @@ namespace MvcTest2026
                 return con.Query<CompanyModel>(sql).ToList();
             }
         }
+
+        public void Delete(string Nazev)
+        {
+            using (SqliteConnection con = new SqliteConnection(dataSource))
+            {
+                string sql = "Delete from Firmy where Nazev = @Nazev";
+                con.Execute(sql, new { Nazev = Nazev });
+            }
+        }
     }
 }
